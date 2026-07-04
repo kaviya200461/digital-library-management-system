@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Digital Library</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+<main class="container">
+  <span class="eyebrow" id="role-badge">Staff</span>
+  <h1 class="page-title">Library Administration</h1>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="circulation">Issue &amp; Return</button>
+    <button class="tab-btn" data-tab="books">Manage Books</button>
+    <button class="tab-btn" data-tab="import">Bulk Import</button>
+    <button class="tab-btn" data-tab="branches">Branches</button>
+    <button class="tab-btn" data-tab="fines">Fines</button>
+    <button class="tab-btn" data-tab="reservations">Reservations</button>
+    <button class="tab-btn" data-tab="analytics">Analytics</button>
+    <button class="tab-btn admin-only hidden" data-tab="staff">Staff Accounts</button>
+  </div>
+
+  <section id="tab-circulation"></section>
+  <section id="tab-books" class="hidden"></section>
+  <section id="tab-import" class="hidden"></section>
+  <section id="tab-branches" class="hidden"></section>
+  <section id="tab-fines" class="hidden"></section>
+  <section id="tab-reservations" class="hidden"></section>
+  <section id="tab-analytics" class="hidden"></section>
+  <section id="tab-staff" class="hidden"></section>
+</main>
+<footer class="site-footer">Digital Library Management System</footer>
+<script src="/js/api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

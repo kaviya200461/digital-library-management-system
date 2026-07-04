@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scan a book — Digital Library</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+<main class="container">
+  <span class="eyebrow">Quick checkout</span>
+  <h1 class="page-title">Scan a Book's QR Code</h1>
+  <div class="card" style="max-width:480px;">
+    <p class="text-muted mb-16">Point your camera at a book's QR code label. The corresponding book page opens
+      automatically as soon as it's recognized.</p>
+    <div id="reader" style="width:100%;"></div>
+    <div id="scan-msg" class="mt-16"></div>
+    <div class="divider"></div>
+    <p class="text-muted" style="font-size:0.85rem;">No camera access? Enter a book ID manually:</p>
+    <div class="flex gap-8">
+      <input id="manual-id" type="number" placeholder="Book ID" style="margin-bottom:0;">
+      <button id="manual-go">Open</button>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">Digital Library Management System</footer>
+<script src="/js/api.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="/js/scan.js"></script>
+</body>
+</html>

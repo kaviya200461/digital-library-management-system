@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join — Digital Library</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+<main class="container">
+  <div class="auth-shell">
+    <h1>Become a member</h1>
+    <p class="subtitle">Register to search the catalog, reserve books, and track your borrowing history.</p>
+    <div id="alert-box"></div>
+    <form id="register-form">
+      <label for="name">Full name</label>
+      <input id="name" type="text" required>
+      <label for="email">Email</label>
+      <input id="email" type="email" required autocomplete="email">
+      <label for="password">Password</label>
+      <input id="password" type="password" required minlength="6" autocomplete="new-password">
+      <label for="branch">Home branch</label>
+      <select id="branch"><option value="">No preference</option></select>
+      <button type="submit" style="width:100%;justify-content:center;">Create account</button>
+    </form>
+    <p class="text-center text-muted mt-16">Already a member? <a href="/login.html">Log in</a></p>
+  </div>
+</main>
+<script src="/js/api.js"></script>
+<script>
+renderHeader('register');
+
+(async () => {
+  try {
+    const { branches } = await API.get('/api/branches');
+    const sel = document.getElementById('branch');
+    branches.forEach(b => {
+      const opt = document.createElement('option');
+      opt.value = b.id; opt.textContent = b.name;
+      sel.appendChild(opt);
+    });
+  } catch {}
+})();
+
+document.getElementById('register-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const alertBox = document.getElementById('alert-box');
+  alertBox.innerHTML = '';
+  try {
+    const { token, user } = await API.post('/api/auth/register', {
+      name: document.getElementById('name').value,
+      email: document.getElementById('email').value,
+      password: document.getElementById('password').value,
+      branch_id: document.getElementById('branch').value || null,
+    });
+    API.setSession(token, user);
+    window.location.href = '/dashboard.html';
+  } catch (err) {
+    showAlert(alertBox, err.message);
+  }
+});
+</script>
+</body>
+</html>

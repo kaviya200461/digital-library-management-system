@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading List — Digital Library</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+<main class="container">
+  <div id="content">Loading…</div>
+</main>
+<footer class="site-footer">Digital Library Management System</footer>
+<script src="/js/api.js"></script>
+<script>
+renderHeader('catalog');
+const id = new URLSearchParams(location.search).get('id');
+const el = document.getElementById('content');
+API.get(`/api/reading-lists/${id}/public`).then(({ list }) => {
+  el.innerHTML = `
+    <span class="eyebrow">Shared reading list</span>
+    <h1 class="page-title">${escapeHtml(list.name)}</h1>
+    <p class="text-muted mb-16">Curated by ${escapeHtml(list.owner_name || 'a member')}</p>
+    <div class="grid">
+      ${list.books.map(b => `
+        <a class="book-card" href="/book.html?id=${b.id}">
+          <div class="book-cover">${b.cover_url ? `<img src="${escapeHtml(b.cover_url)}">` : `<span>${escapeHtml(b.title)}</span>`}</div>
+          <div class="book-info">
+            <div class="book-title">${escapeHtml(b.title)}</div>
+            <div class="book-author">${escapeHtml(b.author || '')}</div>
+          </div>
+        </a>`).join('') || '<p class="text-muted">This list is empty.</p>'}
+    </div>
+  `;
+}).catch(e => { el.innerHTML = `<div class="alert alert-error">${escapeHtml(e.message)}</div>`; });
+</script>
+</body>
+</html>

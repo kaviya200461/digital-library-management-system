@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — Digital Library</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+<main class="container">
+  <div class="auth-shell">
+    <h1>Welcome back</h1>
+    <p class="subtitle">Log in to borrow, reserve, and manage your books.</p>
+    <div id="alert-box"></div>
+    <form id="login-form">
+      <label for="email">Email</label>
+      <input id="email" type="email" required autocomplete="email">
+      <label for="password">Password</label>
+      <input id="password" type="password" required autocomplete="current-password">
+      <button type="submit" style="width:100%;justify-content:center;">Log in</button>
+    </form>
+    <p class="text-center text-muted mt-16">No account? <a href="/register.html">Join now</a></p>
+    <div class="divider"></div>
+    <p class="text-muted" style="font-size:0.82rem;">
+      Demo accounts (password <code>password123</code>): <br>
+      admin@library.local · librarian@library.local · member@library.local
+    </p>
+  </div>
+</main>
+<script src="/js/api.js"></script>
+<script>
+renderHeader('login');
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const alertBox = document.getElementById('alert-box');
+  alertBox.innerHTML = '';
+  try {
+    const { token, user } = await API.post('/api/auth/login', {
+      email: document.getElementById('email').value,
+      password: document.getElementById('password').value,
+    });
+    API.setSession(token, user);
+    window.location.href = '/dashboard.html';
+  } catch (err) {
+    showAlert(alertBox, err.message);
+  }
+});
+</script>
+</body>
+</html>

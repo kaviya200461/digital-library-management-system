@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — Digital Library</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+<main class="container">
+  <span class="eyebrow">Member portal</span>
+  <h1 class="page-title" id="welcome-title">My Account</h1>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="loans">Borrowing History</button>
+    <button class="tab-btn" data-tab="fines">Fines &amp; Payments</button>
+    <button class="tab-btn" data-tab="reservations">Reservations</button>
+    <button class="tab-btn" data-tab="lists">Reading Lists</button>
+    <button class="tab-btn" data-tab="recommendations">Recommended for You</button>
+    <button class="tab-btn" data-tab="settings">Payment Settings</button>
+  </div>
+
+  <section id="tab-loans"></section>
+  <section id="tab-fines" class="hidden"></section>
+  <section id="tab-reservations" class="hidden"></section>
+  <section id="tab-lists" class="hidden"></section>
+  <section id="tab-recommendations" class="hidden"></section>
+  <section id="tab-settings" class="hidden"></section>
+</main>
+<footer class="site-footer">Digital Library Management System</footer>
+<script src="/js/api.js"></script>
+<script src="/js/payments.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

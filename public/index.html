@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Library Management System</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+
+<main class="container">
+  <span class="eyebrow">Catalog</span>
+  <h1 class="page-title">Browse the Collection</h1>
+
+  <div class="card mb-16">
+    <div class="field-row" style="margin-bottom:0;">
+      <div>
+        <label for="search">Search</label>
+        <input id="search" type="text" placeholder="Title, author, or ISBN…">
+      </div>
+      <div>
+        <label for="genre">Genre</label>
+        <input id="genre" type="text" placeholder="e.g. Fantasy">
+      </div>
+      <div>
+        <label for="branch">Branch</label>
+        <select id="branch"><option value="">All branches</option></select>
+      </div>
+      <div style="flex:0 0 auto; align-self:flex-end; margin-bottom:16px;">
+        <button id="search-btn">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="results" class="grid"></div>
+  <div id="empty" class="empty-state hidden">
+    <h3>No books matched your search</h3>
+    <p>Try a different keyword or clear the filters.</p>
+  </div>
+</main>
+
+<footer class="site-footer">Digital Library Management System — cataloging, issuing, and returning books online.</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/catalog.js"></script>
+</body>
+</html>
